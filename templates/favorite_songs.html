@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Favorite Songs (Sorted by Total Listen Time)</h2>
+  {% if songs %}
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Artist</th>
+          <th>Total Listen Time (seconds)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for song in songs %}
+          <tr>
+            <td>{{ song.title }}</td>
+            <td>{{ song.artist }}</td>
+            <td>{{ song.total_listen_time | default(0) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No favorite songs yet.</p>
+  {% endif %}
+  <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}

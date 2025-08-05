@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Recommended for You</h2>
+
+  {% if recommendations %}
+    <ul>
+      {% for song in recommendations %}
+        <li>
+          {{ song.title }} by {{ song.artist }} - {{ song.duration }} seconds, Rating: {{ song.rating }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No recommendations available right now.</p>
+  {% endif %}
+
+  <a href="{{ url_for('dashboard') }}" class="btn btn-link">Back to Dashboard</a>
+{% endblock %}
